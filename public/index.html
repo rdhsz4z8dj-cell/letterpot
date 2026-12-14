@@ -119,6 +119,13 @@ nav button[aria-current=page]{color:var(--acc)}
 .srow:last-child{border-bottom:0}
 .seg.sm{margin:0;grid-template-columns:repeat(3,auto)}.seg.sm button{min-height:34px;padding:0 12px;font-size:14px}
 .hi{cursor:pointer}
+.sw{position:relative;width:51px;height:31px;flex:none}.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:99px;background:var(--surf2);transition:background .2s}
+.sw i::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003;transition:transform .2s}
+.sw input:checked+i{background:var(--acc)}.sw input:checked+i::after{transform:translateX(20px)}
+.sw input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+.rt{display:flex;align-items:center}
+.rt input{font:inherit;font-size:16px;color:var(--ink);background:var(--surf2);border:0;border-radius:9px;padding:6px 10px;min-height:36px}
 button.pill{min-height:32px}
 </style>
 <script>try{const t=JSON.parse(localStorage.getItem('lp_theme')||'"auto"');if(t!=='auto')document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -159,6 +166,9 @@ button.pill{min-height:32px}
   <div class="card set">
    <div class="srow"><span data-t="design"></span><div class="seg sm" id="thm"><button data-v="auto" data-t="auto"></button><button data-v="light" data-t="light"></button><button data-v="dark" data-t="dark"></button></div></div>
    <div class="srow"><span data-t="lang"></span><div class="seg sm" id="lng"><button data-v="auto" data-t="auto"></button><button data-v="en">English</button><button data-v="de">Deutsch</button></div></div>
+   <div class="srow"><span data-t="remind"></span><label class="sw"><input type="checkbox" id="rOn"><i></i></label></div>
+   <div class="srow" id="rTimeRow" hidden><span data-t="remTime"></span><span class="rt"><input type="time" id="rTime" value="19:00" step="900"><button class="link" id="rTest" data-t="remTest" style="color:var(--acc);padding:0 0 0 12px"></button></span></div>
+   <p class="note" id="rNote" hidden style="margin:0 0 10px"></p>
    <div class="srow"><span data-t="player"></span><button class="link" id="bName" style="color:var(--acc);padding:0" ></button></div>
   </div>
   <div class="card">
@@ -190,11 +200,11 @@ const TX={
 en:{loading:'Loading…',easy:'Easy',mid:'Medium',hard:'Hard',daily:'Daily puzzle',rand:'Random',newP:'New puzzle',possible:n=>n+' words possible',pts:n=>'/ '+n+' points',
  del:'Delete',enter:'Enter',hint:n=>'Hint · '+n,mix:'Shuffle',level:'Difficulty',found:'Words found',all:'All words',none:'Nothing found yet.',reveal:'Give up and show solution',sure:'Sure? Tap again',
  nWords:(a,b)=>a+' / '+b+' words',len:(k,a,b)=>k+' letters: '+a+'/'+b,bonusTitle:'Bonus words',bonusInfo:'Rarer words from the big dictionary. They score points but are not part of the puzzle total.',
- trophies:'Trophies',settings:'Settings',design:'Appearance',auto:'Auto',light:'Light',dark:'Dark',lang:'Language',player:'Player name',
+ trophies:'Trophies',settings:'Settings',design:'Appearance',auto:'Auto',light:'Light',dark:'Dark',lang:'Language',player:'Player name',remind:'Daily reminder',remTime:'Time',remTest:'Test',remSent:'Test sent. It should arrive in a moment.',remInstall:'On iPhone, add Letterpot to your Home Screen first (Share → Add to Home Screen) and open it from there.',remNo:'This device does not support notifications.',remDenied:'Notifications are blocked. Allow them in iPhone Settings → Notifications → Letterpot.',remOff:'Reminders need an internet connection to set up.',remOn:t=>'Reminder set for '+t+' every day.',
  how:'How to play',r1:'Build English words from the letters. Each tile counts once per word.',r2:'Easy: 6 letters, words of 3+, 3 hints. Medium: 7 letters, 3+, 1 hint. Hard: 7 letters, 4+, no hints.',
  r3:'Points: 3 letters = 1, 4 = 2, 5 = 4, 6 = 7, 7 = 10. A word using every letter earns +5.',r4:'Medals per puzzle: Bronze 20 %, Silver 40 %, Gold 65 %, Diamond 90 % of the points.',
  r5:'About 17,000 common words make up each puzzle; about 34,000 more are accepted as bonus words.',
- offNote:'Your progress and the word list live on this device. After the first launch, the app works offline.',
+ offNote:'Your progress and the word list live on this device. After the first launch, the app works offline. Only the daily reminder uses the internet.',
  tPlay:'Play',tWords:'Words',tTro:'Trophies',wIntro:'Make English words from a pot of letters. What should we call you?',ph:'Your player name',go:"Let's go",wNote:'No sign-up. Your name stays on this device.',
  hello:"Hello {n}, let's go!",short:n=>'At least '+n+' letters',dup:'Already found',bad:'Not in the word list',full:'Jackpot!',bonus:'Bonus word',good:['Nice','Great','Awesome'],
  tip:(a,n)=>'Hint: '+a+'… · '+n+' letters',offline:'Word list unavailable. Open once while online.',random:'Random',
@@ -203,11 +213,11 @@ en:{loading:'Loading…',easy:'Easy',mid:'Medium',hard:'Hard',daily:'Daily puzzl
 de:{loading:'Lädt…',easy:'Leicht',mid:'Mittel',hard:'Schwer',daily:'Tagesrätsel',rand:'Zufall',newP:'Neues Rätsel',possible:n=>n+' Wörter möglich',pts:n=>'/ '+n+' Punkte',
  del:'Löschen',enter:'Eingabe',hint:n=>'Tipp · '+n,mix:'Mischen',level:'Schwierigkeit',found:'Gefundene Wörter',all:'Alle Wörter',none:'Noch nichts gefunden.',reveal:'Aufgeben und Lösung zeigen',sure:'Sicher? Nochmal tippen',
  nWords:(a,b)=>a+' / '+b+' Wörter',len:(k,a,b)=>k+' Buchst.: '+a+'/'+b,bonusTitle:'Bonuswörter',bonusInfo:'Seltenere Wörter aus dem großen Wörterbuch. Sie bringen Punkte, zählen aber nicht zur Gesamtzahl des Rätsels.',
- trophies:'Trophäen',settings:'Einstellungen',design:'Design',auto:'Auto',light:'Hell',dark:'Dunkel',lang:'Sprache',player:'Spielername',
+ trophies:'Trophäen',settings:'Einstellungen',design:'Design',auto:'Auto',light:'Hell',dark:'Dunkel',lang:'Sprache',player:'Spielername',remind:'Tägliche Erinnerung',remTime:'Uhrzeit',remTest:'Testen',remSent:'Test verschickt. Er kommt gleich an.',remInstall:'Auf dem iPhone zuerst Letterpot zum Home-Bildschirm hinzufügen (Teilen → Zum Home-Bildschirm) und von dort öffnen.',remNo:'Dieses Gerät unterstützt keine Mitteilungen.',remDenied:'Mitteilungen sind blockiert. Erlaube sie in den iPhone-Einstellungen → Mitteilungen → Letterpot.',remOff:'Zum Einrichten der Erinnerung brauchst du Internet.',remOn:t=>'Erinnerung täglich um '+t+' Uhr.',
  how:"So geht's",r1:'Bilde englische Wörter aus den Buchstaben. Jede Kachel zählt pro Wort einmal.',r2:'Leicht: 6 Buchstaben, ab 3 Zeichen, 3 Tipps. Mittel: 7 Buchstaben, ab 3 Zeichen, 1 Tipp. Schwer: 7 Buchstaben, ab 4 Zeichen, keine Tipps.',
  r3:'Punkte: 3 Buchstaben = 1, 4 = 2, 5 = 4, 6 = 7, 7 = 10. Ein Wort aus allen Buchstaben bringt +5.',r4:'Medaillen pro Rätsel: Bronze 20 %, Silber 40 %, Gold 65 %, Diamant 90 % der Punkte.',
  r5:'Rund 17.000 gängige Wörter bilden die Rätsel, weitere rund 34.000 werden als Bonuswörter akzeptiert.',
- offNote:'Spielstand und Wortliste liegen auf diesem Gerät. Nach dem ersten Start funktioniert die App auch offline.',
+ offNote:'Spielstand und Wortliste liegen auf diesem Gerät. Nach dem ersten Start funktioniert die App auch offline. Nur die tägliche Erinnerung nutzt das Internet.',
  tPlay:'Spielen',tWords:'Wörter',tTro:'Trophäen',wIntro:'Englische Wörter aus einem Buchstabentopf. Wie heißt du?',ph:'Dein Spielername',go:"Los geht's",wNote:'Keine Anmeldung. Der Name bleibt nur auf diesem Gerät.',
  hello:"Hallo {n}, los geht's!",short:n=>'Mindestens '+n+' Buchstaben',dup:'Schon gefunden',bad:'Nicht in der Wortliste',full:'Volltreffer!',bonus:'Bonuswort',good:['Gut','Super','Stark'],
  tip:(a,n)=>'Tipp: '+a+'… · '+n+' Buchstaben',offline:'Wortliste nicht erreichbar. Einmal online öffnen.',random:'Zufall',
@@ -345,7 +355,35 @@ function view(v){view_=v;document.querySelectorAll('nav button').forEach(b=>b.da
  $('v-play').hidden=$('v-play2').hidden=v!=='play';$('v-words').hidden=v!=='words';$('v-tro').hidden=v!=='tro';window.scrollTo(0,0)}
 function greet(){const n=store.get('name','');$('hi').innerHTML=n?esc(T.hello).replace('{n}','<b>'+esc(n)+'</b>'):'';$('bName').textContent=n||'–'}
 function ask(){$('wName').value=store.get('name','');$('welcome').hidden=false;setTimeout(()=>$('wName').focus(),50)}
-function relabel(){applyLang();greet();drawAll()}
+function relabel(){applyLang();greet();drawAll();remUI();remSync()}
+// ---- Tageserinnerung (Web Push über Netlify Functions) ----
+const R=()=>store.get('remind',{on:false,time:'19:00'});
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const canPush=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+let remMsg='';
+function remUI(){const r=R();$('rOn').checked=r.on;$('rTime').value=r.time;$('rTimeRow').hidden=!r.on;
+ const n=remMsg||(r.on?T.remOn(r.time):'');$('rNote').hidden=!n;$('rNote').textContent=n}
+const b64=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function api(path,data){const r=await fetch('/api/push/'+path,data?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)}:{});if(!r.ok)throw new Error(r.status);return r.json()}
+async function getSub(create){const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
+ if(!s&&create){const{key}=await api('key');s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)})}return s}
+async function remSync(){const r=R();if(!r.on||!canPush()||Notification.permission!=='granted')return;
+ try{const s=await getSub(true);await api('subscribe',{sub:s.toJSON(),time:r.time,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,lang:LANG,name:store.get('name','')})}catch(e){}}
+async function remOn(){remMsg='';
+ if(isIOS&&!standalone()){remMsg=T.remInstall;$('rOn').checked=false;return remUI()}
+ if(!canPush()){remMsg=T.remNo;$('rOn').checked=false;return remUI()}
+ const p=await Notification.requestPermission();
+ if(p!=='granted'){remMsg=T.remDenied;$('rOn').checked=false;return remUI()}
+ try{const r=R();r.on=true;const s=await getSub(true);
+  await api('subscribe',{sub:s.toJSON(),time:r.time,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,lang:LANG,name:store.get('name','')});
+  store.set('remind',r);buzz(15)}catch(e){remMsg=T.remOff;$('rOn').checked=false}
+ remUI()}
+async function remOff(){const r=R();r.on=false;store.set('remind',r);remMsg='';remUI();
+ try{const s=await getSub(false);if(s){await api('unsubscribe',{endpoint:s.endpoint});await s.unsubscribe()}}catch(e){}}
+$('rOn').addEventListener('change',()=>$('rOn').checked?remOn():remOff());
+$('rTime').addEventListener('change',()=>{const v=$('rTime').value;if(!/^\d\d:\d\d$/.test(v))return;const r=R();r.time=v;store.set('remind',r);remMsg='';remUI();remSync()});
+$('rTest').onclick=async()=>{try{const s=await getSub(false);if(!s)throw 0;await remSync();await api('test',{endpoint:s.endpoint});remMsg=T.remSent}catch(e){remMsg=T.remOff}remUI();setTimeout(()=>{remMsg='';remUI()},5000)};
 
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)});
 $('ring').addEventListener('click',e=>{const b=e.target.closest('.t');if(b)add(+b.dataset.i)});
@@ -358,7 +396,7 @@ $('thm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('lng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;store.set('lang',b.dataset.v);relabel()});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 addEventListener('languagechange',relabel);
-$('wForm').addEventListener('submit',e=>{e.preventDefault();const n=$('wName').value.trim().slice(0,20);if(!n){$('wName').focus();return}store.set('name',n);greet();$('welcome').hidden=true;$('wName').blur()});
+$('wForm').addEventListener('submit',e=>{e.preventDefault();const n=$('wName').value.trim().slice(0,20);if(!n){$('wName').focus();return}store.set('name',n);greet();remSync();$('welcome').hidden=true;$('wName').blur()});
 $('bName').onclick=ask;$('hi').onclick=ask;
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!G||!$('welcome').hidden)return;
  if(e.key==='Enter'){e.preventDefault();submit()}else if(e.key==='Backspace'){e.preventDefault();del()}
@@ -371,9 +409,9 @@ async function load(){
  if(!d){$('info').textContent='Offline';msg(T.offline,'bad',8000);return}
  WORDS=d.words.split(' ');EXTRA=new Set((d.extra||'').split(' '));BASE={6:d.b6.split(' '),7:d.b7.split(' ')};start();
 }
-applyTheme();applyLang();greet();if(!store.get('name',''))ask();
+applyTheme();applyLang();greet();remUI();if(!store.get('name',''))ask();
 view('play');load();
-if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(remSync).catch(()=>{})}
 }
 </script>
 </body>

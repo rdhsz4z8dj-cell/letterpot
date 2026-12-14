@@ -1,9 +1,10 @@
 # Letterpot – iPhone-App (PWA)
 
-## Online stellen mit Netlify (ca. 2 Minuten)
-1. https://app.netlify.com/drop öffnen und anmelden.
-2. Den ganzen Ordner `letterpot-app` (oder den entpackten ZIP-Inhalt) ins Fenster ziehen.
-3. Netlify gibt dir eine Adresse wie `https://xyz.netlify.app`. Unter "Site configuration" kannst du den Namen ändern.
+## Online stellen mit Netlify
+1. https://app.netlify.com öffnen und anmelden.
+2. Das Repository über **Add new site → Import an existing project → GitHub** verbinden.
+3. Build-Einstellungen kommen aus `netlify.toml` (Publish: `public`, Functions: `netlify/functions`). Netlify installiert die Pakete aus `package.json` selbst.
+4. Jeder Push auf `main` wird automatisch veröffentlicht.
 
 ## Auf dem iPhone installieren
 1. Die Netlify-Adresse in **Safari** öffnen.
@@ -20,9 +21,17 @@ Trophäen und Einstellungen komplett ohne Internet. Spielstand, Name und Einstel
 Die App folgt automatisch der iPhone-Sprache (Deutsch, sonst Englisch) und dem Hell/Dunkel-Modus des iPhones.
 Unter Trophäen → Einstellungen lässt sich beides manuell festlegen.
 
+## Tägliche Erinnerung (Push-Mitteilungen)
+- In der App unter Trophäen → Einstellungen → „Tägliche Erinnerung“ einschalten und Uhrzeit wählen. „Testen“ schickt sofort eine Mitteilung.
+- Auf dem iPhone geht das nur in der App vom Home-Bildschirm (ab iOS 16.4), nicht in Safari.
+- Technik: Web Push. `netlify/functions/push.mjs` (API unter `/api/push/...`) speichert die Anmeldungen in Netlify Blobs,
+  `netlify/functions/reminders.mjs` läuft alle 15 Minuten und verschickt fällige Erinnerungen in der Zeitzone des Geräts.
+  Die VAPID-Schlüssel erzeugt die App beim ersten Aufruf selbst und legt sie in Netlify Blobs ab, es sind keine Umgebungsvariablen nötig.
+- Die Texte stehen in `netlify/lib/push.mjs` (Deutsch und Englisch, mit Spielernamen).
+
 ## Dateien
-- `index.html` – die App
+- `public/index.html` – die App (alle Web-Dateien liegen in `public/`)
 - `words.json` – Rätselwörter (`words`), Bonuswörter (`extra`), Grundwörter mit 6 (`b6`) und 7 (`b7`) Buchstaben
-- `sw.js` – Service Worker für den Offline-Betrieb. Bei Änderungen `CACHE` hochzählen (aktuell `letterpot-v3`).
+- `sw.js` – Service Worker für den Offline-Betrieb. Bei Änderungen `CACHE` hochzählen (aktuell `letterpot-v4`).
 - `manifest.webmanifest`, `icons/` – App-Name und Icons
 - `netlify.toml` – Netlify-Einstellungen
