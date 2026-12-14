@@ -64,6 +64,8 @@ h1 span{color:var(--acc)}
 .t{position:absolute;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--tile);color:var(--tileInk);border:1px solid var(--line);font:600 calc(var(--rs,300px)*.1)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;text-transform:uppercase;box-shadow:0 6px 18px #0000001a;transition:left .3s,top .3s,opacity .15s,scale .1s}
 .t:active{scale:.92}
 .t.used{opacity:.2}
+.t.c{background:var(--acc);color:var(--accInk);border-color:var(--acc);box-shadow:0 8px 22px color-mix(in srgb,var(--acc) 35%,transparent)}
+.ctl .ico{display:grid;place-items:center;padding:0}.ctl .ico svg{width:22px;height:22px}
 .mix{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
 .mix svg{width:24px;height:24px}
 .ctl{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin-top:8px;flex:none}
@@ -151,9 +153,8 @@ button.pill{min-height:32px}
   <div class="word" id="word" aria-live="polite"></div>
   <div class="msg" id="msg" aria-live="polite"></div>
   <div class="rw" id="rw"><div class="ring" id="ring">
-   <button class="mix" id="bMix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
-  </div></div>
-  <div class="ctl"><button id="bDel" data-t="del"></button><button id="bHint"></button><button id="bGo" class="go" data-t="enter"></button></div>
+   </div></div>
+  <div class="ctl"><button id="bDel" data-t="del"></button><button id="bMix" class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button><button id="bHint"></button><button id="bGo" class="go" data-t="enter"></button></div>
  </div>
 
  <section class="view" id="v-words" hidden>
@@ -206,7 +207,7 @@ en:{loading:'Loading…',easy:'Easy',mid:'Medium',hard:'Hard',daily:'Daily puzzl
  del:'Delete',enter:'Enter',hint:n=>'Hint · '+n,mix:'Shuffle',level:'Difficulty',found:'Words found',all:'All words',none:'Nothing found yet.',reveal:'Give up and show solution',sure:'Sure? Tap again',
  nWords:(a,b)=>a+' / '+b+' words',len:(k,a,b)=>k+' letters: '+a+'/'+b,lenH:k=>k+' letters',bonusTitle:'Bonus words',bonusInfo:'Rarer words from the big dictionary. They score points but are not part of the puzzle total.',
  trophies:'Trophies',settings:'Settings',design:'Appearance',auto:'Auto',light:'Light',dark:'Dark',lang:'Language',player:'Player name',remind:'Daily reminder',remTime:'Time',remTest:'Test',remSent:'Test sent. It should arrive in a moment.',remInstall:'On iPhone, add Letterpot to your Home Screen first (Share → Add to Home Screen) and open it from there.',remNo:'This device does not support notifications.',remDenied:'Notifications are blocked. Allow them in iPhone Settings → Notifications → Letterpot.',remOff:'Reminders need an internet connection to set up.',remErr:'Something went wrong',remOn:t=>'Reminder set for '+t+' every day.',
- how:'How to play',r1:'Build English words from the letters. Each tile counts once per word.',r2:'Easy: 6 letters, words of 3+, 3 hints. Medium: 7 letters, 3+, 1 hint. Hard: 7 letters, 4+, no hints.',
+ how:'How to play',r1:'Build English words from the letters. The middle letter must be in every word, and each tile counts once per word.',center:c=>'Must use the middle letter '+c,r2:'Easy: 6 letters, words of 3+, 3 hints. Medium: 7 letters, 3+, 1 hint. Hard: 7 letters, 4+, no hints.',
  r3:'Points: 3 letters = 1, 4 = 2, 5 = 4, 6 = 7, 7 = 10. A word using every letter earns +5.',r4:'Medals per puzzle: Bronze 20 %, Silver 40 %, Gold 65 %, Diamond 90 % of the points.',
  r5:'About 13,000 common words make up the puzzles; about 39,000 rarer words are accepted as bonus words.',
  offNote:'Your progress and the word list live on this device. After the first launch, the app works offline. Only the daily reminder uses the internet.',
@@ -219,7 +220,7 @@ de:{loading:'Lädt…',easy:'Leicht',mid:'Mittel',hard:'Schwer',daily:'Tagesrät
  del:'Löschen',enter:'Eingabe',hint:n=>'Tipp · '+n,mix:'Mischen',level:'Schwierigkeit',found:'Gefundene Wörter',all:'Alle Wörter',none:'Noch nichts gefunden.',reveal:'Aufgeben und Lösung zeigen',sure:'Sicher? Nochmal tippen',
  nWords:(a,b)=>a+' / '+b+' Wörter',len:(k,a,b)=>k+' Buchst.: '+a+'/'+b,lenH:k=>k+' Buchstaben',bonusTitle:'Bonuswörter',bonusInfo:'Seltenere Wörter aus dem großen Wörterbuch. Sie bringen Punkte, zählen aber nicht zur Gesamtzahl des Rätsels.',
  trophies:'Trophäen',settings:'Einstellungen',design:'Design',auto:'Auto',light:'Hell',dark:'Dunkel',lang:'Sprache',player:'Spielername',remind:'Tägliche Erinnerung',remTime:'Uhrzeit',remTest:'Testen',remSent:'Test verschickt. Er kommt gleich an.',remInstall:'Auf dem iPhone zuerst Letterpot zum Home-Bildschirm hinzufügen (Teilen → Zum Home-Bildschirm) und von dort öffnen.',remNo:'Dieses Gerät unterstützt keine Mitteilungen.',remDenied:'Mitteilungen sind blockiert. Erlaube sie in den iPhone-Einstellungen → Mitteilungen → Letterpot.',remOff:'Zum Einrichten der Erinnerung brauchst du Internet.',remErr:'Das hat nicht geklappt',remOn:t=>'Erinnerung täglich um '+t+' Uhr.',
- how:"So geht's",r1:'Bilde englische Wörter aus den Buchstaben. Jede Kachel zählt pro Wort einmal.',r2:'Leicht: 6 Buchstaben, ab 3 Zeichen, 3 Tipps. Mittel: 7 Buchstaben, ab 3 Zeichen, 1 Tipp. Schwer: 7 Buchstaben, ab 4 Zeichen, keine Tipps.',
+ how:"So geht's",r1:'Bilde englische Wörter aus den Buchstaben. Der Buchstabe in der Mitte muss in jedem Wort vorkommen, und jede Kachel zählt pro Wort einmal.',center:c=>'Der Mittelbuchstabe '+c+' fehlt',r2:'Leicht: 6 Buchstaben, ab 3 Zeichen, 3 Tipps. Mittel: 7 Buchstaben, ab 3 Zeichen, 1 Tipp. Schwer: 7 Buchstaben, ab 4 Zeichen, keine Tipps.',
  r3:'Punkte: 3 Buchstaben = 1, 4 = 2, 5 = 4, 6 = 7, 7 = 10. Ein Wort aus allen Buchstaben bringt +5.',r4:'Medaillen pro Rätsel: Bronze 20 %, Silber 40 %, Gold 65 %, Diamant 90 % der Punkte.',
  r5:'Rund 13.000 gängige Wörter bilden die Rätsel, rund 39.000 seltenere werden als Bonuswörter akzeptiert.',
  offNote:'Spielstand und Wortliste liegen auf diesem Gerät. Nach dem ersten Start funktioniert die App auch offline. Nur die tägliche Erinnerung nutzt das Internet.',
@@ -241,7 +242,7 @@ function applyTheme(){const t=store.get('theme','auto'),r=document.documentEleme
  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=dark?'#0f1115':'#f4f5f7';m.removeAttribute('media')});
  document.querySelectorAll('#thm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===t))}
 
-const LV={easy:{n:6,min:3,hints:3},mid:{n:7,min:3,hints:1},hard:{n:7,min:4,hints:0}};
+const LV={easy:{n:6,min:3,hints:3,want:10,max:40},mid:{n:7,min:3,hints:1,want:12,max:50},hard:{n:7,min:4,hints:0,want:8,max:40}};
 const PTS=l=>({3:1,4:2,5:4,6:7,7:10})[l]||0;
 const RT=[0,.1,.2,.4,.65,.9],MC=['','','#c9834a','#9aa4b2','#e9b311','#31b7e6'];
 const I={
@@ -279,11 +280,21 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let WORDS=[],EXTRA=new Set(),BASE={},S=store.get('stats',{words:0,full:0,best:0,hardBest:0,played:0,total:0,bonus:0,ach:{}});
 let lvl=store.get('lvl','easy'),mode=store.get('mode','daily'),G=null,cur=[],letters=[],order=[],view_='play';
 
+// Ein Rätsel: Grundwort + Mittelbuchstabe, der in jedem Wort vorkommen muss.
 function build(seed,lv){
- const L=LV[lv],r=rng(hash(seed)),pool=BASE[L.n],base=pool[Math.floor(r()*pool.length)],c=cnt(base);
- const ans=WORDS.filter(w=>w.length>=L.min&&w.length<=L.n&&fits(w,c)).sort((a,b)=>a.length-b.length||a.localeCompare(b));
- const ls=base.split('');for(let i=ls.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ls[i],ls[j]]=[ls[j],ls[i]]}
- return{base,ans,letters:ls};
+ const L=LV[lv],r=rng(hash(seed)),pool=BASE[L.n];let best=null;
+ for(let k=0;k<80;k++){
+  const base=pool[Math.floor(r()*pool.length)],c=cnt(base);
+  const all=WORDS.filter(w=>w.length>=L.min&&w.length<=L.n&&fits(w,c));
+  const opts=[...new Set(base)].map(ch=>({ch,ans:all.filter(w=>w.includes(ch))})).filter(o=>o.ans.length>=L.want&&o.ans.length<=L.max);
+  if(opts.length){const o=opts[Math.floor(r()*opts.length)];best={base,...o};break}
+  const m=[...new Set(base)].map(ch=>({ch,ans:all.filter(w=>w.includes(ch))})).sort((a,b)=>b.ans.length-a.ans.length)[0];
+  if(!best||m.ans.length>best.ans.length)best={base,...m};
+ }
+ const{base,ch,ans}=best,ls=base.split('');ls.splice(ls.indexOf(ch),1);
+ for(let i=ls.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ls[i],ls[j]]=[ls[j],ls[i]]}
+ ls.push(ch);
+ return{base,center:ch,ans:ans.sort((a,b)=>a.length-b.length||a.localeCompare(b)),letters:ls};
 }
 const newSeed=()=>{const s='r'+Date.now()+Math.random();store.set('rseed_'+lvl,s);return s};
 const score=w=>PTS(w.length)+(w.length===G.letters.length?5:0);
@@ -294,18 +305,18 @@ const save=()=>store.set(G.key,{found:G.found,bonus:G.bonus,hints:G.hints,reveal
 
 function start(){
  const seed=mode==='daily'?today()+'|'+lvl:(store.get('rseed_'+lvl,null)||newSeed());
- const P=build(seed,lvl),key='g_'+seed,sv=store.get(key,null);
+ const P=build(seed,lvl),key='g2_'+seed,sv=store.get(key,null);
  G={key,lv:lvl,...P,found:sv?sv.found:[],bonus:sv&&sv.bonus?sv.bonus:[],hints:sv?sv.hints:LV[lvl].hints,revealed:sv?sv.revealed:false,counted:sv?sv.counted:false};
  G.max=G.ans.reduce((s,w)=>s+score(w),0);
- letters=G.letters.slice();order=letters.map((_,i)=>i);cur=[];
+ letters=G.letters.slice();order=letters.slice(0,-1).map((_,i)=>i);cur=[];
  [...$('ring').querySelectorAll('.t')].forEach(e=>e.remove());
- $('ring').insertAdjacentHTML('beforeend',letters.map((l,i)=>`<button class="t" data-i="${i}">${l}</button>`).join(''));
+ $('ring').insertAdjacentHTML('beforeend',letters.map((l,i)=>`<button class="t${i===letters.length-1?' c':''}" data-i="${i}">${l}</button>`).join(''));
  drawTiles();drawWord();drawAll();msg('');
 }
 function drawTiles(){
- const n=letters.length;
- $('ring').querySelectorAll('.t').forEach(b=>{const i=+b.dataset.i,p=order.indexOf(i),a=-Math.PI/2+p*2*Math.PI/n;
-  b.style.left=(50+38*Math.cos(a))+'%';b.style.top=(50+38*Math.sin(a))+'%';b.classList.toggle('used',cur.includes(i));b.setAttribute('aria-label',letters[i].toUpperCase())});
+ const n=letters.length-1;
+ $('ring').querySelectorAll('.t').forEach(b=>{const i=+b.dataset.i,p=order.indexOf(i),a=-Math.PI/2+p*2*Math.PI/n,c=i===n;
+  b.style.left=(c?50:50+37*Math.cos(a))+'%';b.style.top=(c?50:50+37*Math.sin(a))+'%';b.classList.toggle('used',cur.includes(i));b.setAttribute('aria-label',letters[i].toUpperCase())});
 }
 const drawWord=()=>{$('word').innerHTML=cur.map(i=>letters[i]).join('')+'<i></i>'};
 let mt;function msg(t,c,ms){clearTimeout(mt);$('msg').innerHTML=t?`<span class="${c||''}">${esc(t)}</span>`:'';if(t)mt=setTimeout(()=>$('msg').innerHTML='',ms||1600)}
@@ -330,7 +341,7 @@ function drawAll(){
  $('bonusCard').hidden=!G.bonus.length;$('bonus').innerHTML=G.bonus.map(chip).join('');
  $('bReveal').hidden=G.revealed;
  $('bHint').hidden=L.hints===0;$('bHint').textContent=T.hint(G.hints);$('bHint').disabled=G.hints<=0||G.revealed;
- document.querySelector('.ctl').style.gridTemplateColumns=L.hints?'1fr 1fr 1.4fr':'1fr 1.4fr';
+ document.querySelector('.ctl').style.gridTemplateColumns=L.hints?'1fr 52px 1fr 1.3fr':'1fr 52px 1.4fr';
  $('stats').innerHTML=[S.played,S.words,S.total,Object.keys(S.ach).filter(k=>ACH.some(a=>a.id===k)).length+'/'+ACH.length].map((b,i)=>`<div><b>${b}</b>${T.st[i]}</div>`).join('');
  $('tro').innerHTML=ACH.map(a=>`<div class="tr ${S.ach[a.id]?'':'off'}">${ic(a.c,a.i)}<b>${T.ach[a.id][0]}</b><small>${T.ach[a.id][1]}</small></div>`).join('');
 }
@@ -342,6 +353,7 @@ function mix(){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random(
 function submit(){
  const w=cur.map(i=>letters[i]).join('');cur=[];drawWord();drawTiles();if(!w||G.revealed)return;
  if(w.length<LV[G.lv].min)return msg(T.short(LV[G.lv].min),'bad');
+ if(!w.includes(G.center)){buzz(60);return msg(T.center(G.center.toUpperCase()),'bad')}
  if(G.found.includes(w)||G.bonus.includes(w))return msg(T.dup,'bad');
  const main=G.ans.includes(w);
  if(!main&&!EXTRA.has(w)){buzz(60);return msg(T.bad,'bad')}
@@ -411,7 +423,7 @@ $('bName').onclick=ask;$('hi').onclick=ask;
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!G||!$('welcome').hidden)return;
  if(e.key==='Enter'){e.preventDefault();submit()}else if(e.key==='Backspace'){e.preventDefault();del()}
  else if(e.key===' '){e.preventDefault();mix()}
- else if(/^[a-z]$/i.test(e.key)){const k=e.key.toLowerCase(),i=letters.findIndex((l,j)=>l===k&&!cur.includes(j));if(i>=0)add(i)}});
+ else if(/^[a-z]$/i.test(e.key)){const k=e.key.toLowerCase(),c=letters.length-1;let i=letters[c]===k&&!cur.includes(c)?c:letters.findIndex((l,j)=>l===k&&!cur.includes(j));if(i>=0)add(i)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G&&mode==='daily'&&!G.key.includes(today()))start()});
 async function load(){
  let d=null;
