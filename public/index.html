@@ -27,45 +27,47 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:calc(var(--st) + 10px) 18px calc(var(--sb) + 84px)}
+.app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:calc(var(--st) + 8px) 16px calc(var(--sb) + 84px)}
+.app.fit{height:100dvh;min-height:0;overflow:hidden}
 .hi{margin:0 0 2px;color:var(--mute);font-size:15px;font-weight:500}.hi b{color:var(--ink)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{margin:0;font:700 28px/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;letter-spacing:-.6px}
 h1 span{color:var(--acc)}
 .pill{font-size:13px;color:var(--mute);background:var(--surf2);border-radius:999px;padding:6px 11px;white-space:nowrap}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surf2);border-radius:12px;padding:3px;margin-top:14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surf2);border-radius:12px;padding:3px;margin-top:10px}
 .seg button{min-height:36px;border-radius:9px;font-size:15px;font-weight:600;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--surf);color:var(--ink);box-shadow:0 1px 3px #0002}
-.mode{display:flex;gap:8px;margin-top:10px;align-items:center}
+.mode{display:flex;gap:8px;margin-top:8px;align-items:center}
 .mode button{font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;color:var(--mute);background:var(--surf2);min-height:34px}
 .mode button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
 .mode small{margin-left:auto;color:var(--mute);font-size:13px}
-.prog{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px}
+.prog{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:10px 14px 4px;margin-top:10px}
 .ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.ph b{font-size:30px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.ph b{font-size:26px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
 .ph span{color:var(--mute);font-size:14px}
 .rank{font-weight:600;font-size:15px}
-.bar{position:relative;height:6px;border-radius:9px;background:var(--surf2);margin:14px 26px 22px 4px}
+.bar{position:relative;height:6px;border-radius:9px;background:var(--surf2);margin:10px 26px 22px 4px}
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--acc);transition:width .4s}
 .dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);background:var(--surf);border:2px solid var(--line)}
 .dot.on{border-color:transparent}
 .dot em{position:absolute;top:16px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--mute);white-space:nowrap}
-.play{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 0}
-.word{height:48px;display:flex;align-items:center;justify-content:center;font:600 34px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;letter-spacing:4px;text-transform:uppercase}
+.play{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 0 0}
+.rw{flex:1;min-height:0;display:grid;place-items:center}
+.word{height:44px;flex:none;display:flex;align-items:center;justify-content:center;font:600 34px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;letter-spacing:4px;text-transform:uppercase}
 .word i{width:2px;height:32px;background:var(--acc);margin-left:3px;animation:bl 1s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
-.msg{height:28px;text-align:center;font-size:14px;font-weight:600}
+.msg{height:28px;flex:none;text-align:center;font-size:14px;font-weight:600}
 .msg span{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--surf2)}
 .msg .good{background:var(--ok);color:#fff}.msg .bad{background:var(--bad);color:#fff}
-.ring{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:4px auto}
+.ring{position:relative;width:min(300px,78vw);aspect-ratio:1}
 .ring::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,var(--acc2) 0,transparent 70%)}
-.t{position:absolute;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--tile);color:var(--tileInk);border:1px solid var(--line);font:600 clamp(24px,7.5vw,32px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;text-transform:uppercase;box-shadow:0 6px 18px #0000001a;transition:left .3s,top .3s,opacity .15s,scale .1s}
+.t{position:absolute;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--tile);color:var(--tileInk);border:1px solid var(--line);font:600 calc(var(--rs,300px)*.1)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;text-transform:uppercase;box-shadow:0 6px 18px #0000001a;transition:left .3s,top .3s,opacity .15s,scale .1s}
 .t:active{scale:.92}
 .t.used{opacity:.2}
 .mix{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
 .mix svg{width:24px;height:24px}
-.ctl{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin-top:12px}
-.ctl button{min-height:50px;border-radius:14px;font-weight:600;background:var(--surf);border:1px solid var(--line)}
+.ctl{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin-top:8px;flex:none}
+.ctl button{min-height:52px;border-radius:14px;font-weight:600;background:var(--surf);border:1px solid var(--line)}
 .ctl .go{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .ctl button:disabled{opacity:.4}
 .view[hidden]{display:none}
@@ -74,9 +76,11 @@ h2{font-size:22px;letter-spacing:-.3px;margin:4px 0 12px}
 .lens{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .lens span{font-size:13px;background:var(--surf2);border-radius:8px;padding:4px 9px;color:var(--mute)}
 .found{display:flex;flex-wrap:wrap;gap:7px}
-.found span{border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-weight:500;text-transform:capitalize}
+.found span{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:600;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;line-height:1.2}
+.grp{margin-bottom:14px}.grp:last-child{margin-bottom:0}.grp h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--mute)}
 .found span.p{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
 .found span.miss{color:var(--mute);border-style:dashed}
+.found span.p.miss{background:none;border-color:var(--acc);color:var(--acc)}
 .found sup{font-size:10px;margin-left:3px;opacity:.7}
 .empty{color:var(--mute);margin:0}
 .link{color:var(--bad);font-weight:600;font-size:15px;padding:8px 0;min-height:40px}
@@ -93,10 +97,11 @@ h2{font-size:22px;letter-spacing:-.3px;margin:4px 0 12px}
 .tr.off b{color:var(--mute)}
 .rules{margin:0;padding-left:18px;color:var(--mute);font-size:15px}.rules li{margin:4px 0}
 .note{font-size:13px;color:var(--mute)}
-nav{position:fixed;left:0;right:0;bottom:0;padding:6px 10px calc(var(--sb) + 6px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:3}
-nav div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mute);min-height:50px;justify-content:center}
-nav button svg{width:24px;height:24px}
+nav{position:fixed;left:max(16px,calc(50% - 244px));bottom:calc(max(var(--sb),8px) + 6px);width:min(232px,62vw);padding:4px;border-radius:22px;background:color-mix(in srgb,var(--surf) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 8px 24px #0000002a;z-index:3}
+nav div{display:grid;grid-template-columns:repeat(3,1fr)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;font-weight:600;color:var(--mute);min-height:48px;justify-content:center;border-radius:18px}
+nav button[aria-current=page]{background:var(--acc2)}
+nav button svg{width:22px;height:22px}
 nav button[aria-current=page]{color:var(--acc)}
 .toast{position:fixed;left:50%;top:calc(var(--st) + 10px);transform:translate(-50%,-160%);background:var(--surf);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:10px 16px 10px 10px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px #0003;transition:transform .35s;z-index:5;width:max-content;max-width:92vw;font-size:14px}
 .toast.on{transform:translate(-50%,0)}
@@ -145,15 +150,15 @@ button.pill{min-height:32px}
  <div class="play view" id="v-play2">
   <div class="word" id="word" aria-live="polite"></div>
   <div class="msg" id="msg" aria-live="polite"></div>
-  <div class="ring" id="ring">
+  <div class="rw" id="rw"><div class="ring" id="ring">
    <button class="mix" id="bMix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
-  </div>
+  </div></div>
   <div class="ctl"><button id="bDel" data-t="del"></button><button id="bHint"></button><button id="bGo" class="go" data-t="enter"></button></div>
  </div>
 
  <section class="view" id="v-words" hidden>
   <h2 id="fTitle"></h2>
-  <div class="card"><div class="lens" id="lens"></div><div class="found" id="found"></div></div>
+  <div class="card"><div class="lens" id="lens"></div><div id="found"></div></div>
   <div class="card" id="bonusCard" hidden><b data-t="bonusTitle"></b><p class="note" data-t="bonusInfo" style="margin:4px 0 10px"></p><div class="found" id="bonus"></div></div>
   <button class="link" id="bReveal" data-t="reveal"></button>
  </section>
@@ -199,11 +204,11 @@ button.pill{min-height:32px}
 const TX={
 en:{loading:'Loading…',easy:'Easy',mid:'Medium',hard:'Hard',daily:'Daily puzzle',rand:'Random',newP:'New puzzle',possible:n=>n+' words possible',pts:n=>'/ '+n+' points',
  del:'Delete',enter:'Enter',hint:n=>'Hint · '+n,mix:'Shuffle',level:'Difficulty',found:'Words found',all:'All words',none:'Nothing found yet.',reveal:'Give up and show solution',sure:'Sure? Tap again',
- nWords:(a,b)=>a+' / '+b+' words',len:(k,a,b)=>k+' letters: '+a+'/'+b,bonusTitle:'Bonus words',bonusInfo:'Rarer words from the big dictionary. They score points but are not part of the puzzle total.',
+ nWords:(a,b)=>a+' / '+b+' words',len:(k,a,b)=>k+' letters: '+a+'/'+b,lenH:k=>k+' letters',bonusTitle:'Bonus words',bonusInfo:'Rarer words from the big dictionary. They score points but are not part of the puzzle total.',
  trophies:'Trophies',settings:'Settings',design:'Appearance',auto:'Auto',light:'Light',dark:'Dark',lang:'Language',player:'Player name',remind:'Daily reminder',remTime:'Time',remTest:'Test',remSent:'Test sent. It should arrive in a moment.',remInstall:'On iPhone, add Letterpot to your Home Screen first (Share → Add to Home Screen) and open it from there.',remNo:'This device does not support notifications.',remDenied:'Notifications are blocked. Allow them in iPhone Settings → Notifications → Letterpot.',remOff:'Reminders need an internet connection to set up.',remOn:t=>'Reminder set for '+t+' every day.',
  how:'How to play',r1:'Build English words from the letters. Each tile counts once per word.',r2:'Easy: 6 letters, words of 3+, 3 hints. Medium: 7 letters, 3+, 1 hint. Hard: 7 letters, 4+, no hints.',
  r3:'Points: 3 letters = 1, 4 = 2, 5 = 4, 6 = 7, 7 = 10. A word using every letter earns +5.',r4:'Medals per puzzle: Bronze 20 %, Silver 40 %, Gold 65 %, Diamond 90 % of the points.',
- r5:'About 17,000 common words make up each puzzle; about 34,000 more are accepted as bonus words.',
+ r5:'About 13,000 common words make up the puzzles; about 39,000 rarer words are accepted as bonus words.',
  offNote:'Your progress and the word list live on this device. After the first launch, the app works offline. Only the daily reminder uses the internet.',
  tPlay:'Play',tWords:'Words',tTro:'Trophies',wIntro:'Make English words from a pot of letters. What should we call you?',ph:'Your player name',go:"Let's go",wNote:'No sign-up. Your name stays on this device.',
  hello:"Hello {n}, let's go!",short:n=>'At least '+n+' letters',dup:'Already found',bad:'Not in the word list',full:'Jackpot!',bonus:'Bonus word',good:['Nice','Great','Awesome'],
@@ -212,11 +217,11 @@ en:{loading:'Loading…',easy:'Easy',mid:'Medium',hard:'Hard',daily:'Daily puzzl
  ach:{first:['First word','Found a word'],w10:['Collector','10 words in one puzzle'],w25:['Wordsmith','25 words in one puzzle'],full:['Jackpot','A word using every letter'],bronze:['Bronze','20 % of the points'],silber:['Silver','40 % of the points'],gold:['Gold','65 % of the points'],diamant:['Diamond','90 % of the points'],hardgold:['Pro','Gold on Hard'],p5:['Regular','5 puzzles played'],s500:['500 points','In total'],s2000:['Word master','2,000 points in total'],bonus:['Explorer','Found a bonus word']}},
 de:{loading:'Lädt…',easy:'Leicht',mid:'Mittel',hard:'Schwer',daily:'Tagesrätsel',rand:'Zufall',newP:'Neues Rätsel',possible:n=>n+' Wörter möglich',pts:n=>'/ '+n+' Punkte',
  del:'Löschen',enter:'Eingabe',hint:n=>'Tipp · '+n,mix:'Mischen',level:'Schwierigkeit',found:'Gefundene Wörter',all:'Alle Wörter',none:'Noch nichts gefunden.',reveal:'Aufgeben und Lösung zeigen',sure:'Sicher? Nochmal tippen',
- nWords:(a,b)=>a+' / '+b+' Wörter',len:(k,a,b)=>k+' Buchst.: '+a+'/'+b,bonusTitle:'Bonuswörter',bonusInfo:'Seltenere Wörter aus dem großen Wörterbuch. Sie bringen Punkte, zählen aber nicht zur Gesamtzahl des Rätsels.',
+ nWords:(a,b)=>a+' / '+b+' Wörter',len:(k,a,b)=>k+' Buchst.: '+a+'/'+b,lenH:k=>k+' Buchstaben',bonusTitle:'Bonuswörter',bonusInfo:'Seltenere Wörter aus dem großen Wörterbuch. Sie bringen Punkte, zählen aber nicht zur Gesamtzahl des Rätsels.',
  trophies:'Trophäen',settings:'Einstellungen',design:'Design',auto:'Auto',light:'Hell',dark:'Dunkel',lang:'Sprache',player:'Spielername',remind:'Tägliche Erinnerung',remTime:'Uhrzeit',remTest:'Testen',remSent:'Test verschickt. Er kommt gleich an.',remInstall:'Auf dem iPhone zuerst Letterpot zum Home-Bildschirm hinzufügen (Teilen → Zum Home-Bildschirm) und von dort öffnen.',remNo:'Dieses Gerät unterstützt keine Mitteilungen.',remDenied:'Mitteilungen sind blockiert. Erlaube sie in den iPhone-Einstellungen → Mitteilungen → Letterpot.',remOff:'Zum Einrichten der Erinnerung brauchst du Internet.',remOn:t=>'Erinnerung täglich um '+t+' Uhr.',
  how:"So geht's",r1:'Bilde englische Wörter aus den Buchstaben. Jede Kachel zählt pro Wort einmal.',r2:'Leicht: 6 Buchstaben, ab 3 Zeichen, 3 Tipps. Mittel: 7 Buchstaben, ab 3 Zeichen, 1 Tipp. Schwer: 7 Buchstaben, ab 4 Zeichen, keine Tipps.',
  r3:'Punkte: 3 Buchstaben = 1, 4 = 2, 5 = 4, 6 = 7, 7 = 10. Ein Wort aus allen Buchstaben bringt +5.',r4:'Medaillen pro Rätsel: Bronze 20 %, Silber 40 %, Gold 65 %, Diamant 90 % der Punkte.',
- r5:'Rund 17.000 gängige Wörter bilden die Rätsel, weitere rund 34.000 werden als Bonuswörter akzeptiert.',
+ r5:'Rund 13.000 gängige Wörter bilden die Rätsel, rund 39.000 seltenere werden als Bonuswörter akzeptiert.',
  offNote:'Spielstand und Wortliste liegen auf diesem Gerät. Nach dem ersten Start funktioniert die App auch offline. Nur die tägliche Erinnerung nutzt das Internet.',
  tPlay:'Spielen',tWords:'Wörter',tTro:'Trophäen',wIntro:'Englische Wörter aus einem Buchstabentopf. Wie heißt du?',ph:'Dein Spielername',go:"Los geht's",wNote:'Keine Anmeldung. Der Name bleibt nur auf diesem Gerät.',
  hello:"Hallo {n}, los geht's!",short:n=>'Mindestens '+n+' Buchstaben',dup:'Schon gefunden',bad:'Nicht in der Wortliste',full:'Volltreffer!',bonus:'Bonuswort',good:['Gut','Super','Stark'],
@@ -317,11 +322,11 @@ function drawAll(){
  $('fill').style.width=Math.min(100,f/.9*100)+'%';
  $('bar').querySelectorAll('.dot').forEach(e=>e.remove());
  for(let i=2;i<RT.length;i++)$('bar').insertAdjacentHTML('beforeend',`<span class="dot ${f>=RT[i]?'on':''}" style="left:${RT[i]/.9*100}%;${f>=RT[i]?'background:'+MC[i]:''}"><em>${T.ranks[i]}</em></span>`);
- const by={};for(const w of G.ans){const k=w.length;by[k]=by[k]||[0,0];by[k][1]++;if(G.found.includes(w))by[k][0]++}
- $('lens').innerHTML=`<span>${T.nWords(G.found.length,G.ans.length)}</span>`+Object.keys(by).map(k=>`<span>${T.len(k,by[k][0],by[k][1])}</span>`).join('');
+  $('lens').innerHTML=`<span>${T.nWords(G.found.length,G.ans.length)}</span>`;
  const list=G.revealed?G.ans:G.found.slice().sort((a,b)=>a.length-b.length||a.localeCompare(b));
  $('fTitle').textContent=G.revealed?T.all:T.found;
- $('found').innerHTML=list.length?list.map(chip).join(''):`<p class="empty">${T.none}</p>`;
+ const gs={};for(const w of list)(gs[w.length]=gs[w.length]||[]).push(w);
+ $('found').innerHTML=list.length?Object.keys(gs).map(k=>`<div class="grp"><h3>${T.lenH(k)} · ${G.ans.filter(w=>w.length==k&&G.found.includes(w)).length}/${G.ans.filter(w=>w.length==k).length}</h3><div class="found">${gs[k].map(chip).join('')}</div></div>`).join(''):`<p class="empty">${T.none}</p>`;
  $('bonusCard').hidden=!G.bonus.length;$('bonus').innerHTML=G.bonus.map(chip).join('');
  $('bReveal').hidden=G.revealed;
  $('bHint').hidden=L.hints===0;$('bHint').textContent=T.hint(G.hints);$('bHint').disabled=G.hints<=0||G.revealed;
@@ -352,7 +357,7 @@ function submit(){
 function hint(){if(G.hints<=0)return;const left=G.ans.filter(w=>!G.found.includes(w));if(!left.length)return;
  const w=left[Math.floor(Math.random()*left.length)];G.hints--;save();drawAll();msg(T.tip(w.slice(0,2).toUpperCase(),w.length),'',4500)}
 function view(v){view_=v;document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- $('v-play').hidden=$('v-play2').hidden=v!=='play';$('v-words').hidden=v!=='words';$('v-tro').hidden=v!=='tro';window.scrollTo(0,0)}
+ $('v-play').hidden=$('v-play2').hidden=v!=='play';document.querySelector('.app').classList.toggle('fit',v==='play');fitRing();$('v-words').hidden=v!=='words';$('v-tro').hidden=v!=='tro';window.scrollTo(0,0)}
 function greet(){const n=store.get('name','');$('hi').innerHTML=n?esc(T.hello).replace('{n}','<b>'+esc(n)+'</b>'):'';$('bName').textContent=n||'–'}
 function ask(){$('wName').value=store.get('name','');$('welcome').hidden=false;setTimeout(()=>$('wName').focus(),50)}
 function relabel(){applyLang();greet();drawAll();remUI();remSync()}
@@ -410,6 +415,8 @@ async function load(){
  WORDS=d.words.split(' ');EXTRA=new Set((d.extra||'').split(' '));BASE={6:d.b6.split(' '),7:d.b7.split(' ')};start();
 }
 applyTheme();applyLang();greet();remUI();if(!store.get('name',''))ask();
+function fitRing(){const rw=$('rw');if(!rw||rw.offsetParent===null)return;const s=Math.max(180,Math.min(rw.clientWidth*.86,rw.clientHeight-6,340));$('ring').style.width=s+'px';$('ring').style.setProperty('--rs',s+'px')}
+const rro=new ResizeObserver(fitRing);rro.observe($('rw'));
 view('play');load();
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(remSync).catch(()=>{})}
 }
