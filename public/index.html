@@ -205,7 +205,7 @@ const TX={
 en:{loading:'Loading…',easy:'Easy',mid:'Medium',hard:'Hard',daily:'Daily puzzle',rand:'Random',newP:'New puzzle',possible:n=>n+' words possible',pts:n=>'/ '+n+' points',
  del:'Delete',enter:'Enter',hint:n=>'Hint · '+n,mix:'Shuffle',level:'Difficulty',found:'Words found',all:'All words',none:'Nothing found yet.',reveal:'Give up and show solution',sure:'Sure? Tap again',
  nWords:(a,b)=>a+' / '+b+' words',len:(k,a,b)=>k+' letters: '+a+'/'+b,lenH:k=>k+' letters',bonusTitle:'Bonus words',bonusInfo:'Rarer words from the big dictionary. They score points but are not part of the puzzle total.',
- trophies:'Trophies',settings:'Settings',design:'Appearance',auto:'Auto',light:'Light',dark:'Dark',lang:'Language',player:'Player name',remind:'Daily reminder',remTime:'Time',remTest:'Test',remSent:'Test sent. It should arrive in a moment.',remInstall:'On iPhone, add Letterpot to your Home Screen first (Share → Add to Home Screen) and open it from there.',remNo:'This device does not support notifications.',remDenied:'Notifications are blocked. Allow them in iPhone Settings → Notifications → Letterpot.',remOff:'Reminders need an internet connection to set up.',remOn:t=>'Reminder set for '+t+' every day.',
+ trophies:'Trophies',settings:'Settings',design:'Appearance',auto:'Auto',light:'Light',dark:'Dark',lang:'Language',player:'Player name',remind:'Daily reminder',remTime:'Time',remTest:'Test',remSent:'Test sent. It should arrive in a moment.',remInstall:'On iPhone, add Letterpot to your Home Screen first (Share → Add to Home Screen) and open it from there.',remNo:'This device does not support notifications.',remDenied:'Notifications are blocked. Allow them in iPhone Settings → Notifications → Letterpot.',remOff:'Reminders need an internet connection to set up.',remErr:'Something went wrong',remOn:t=>'Reminder set for '+t+' every day.',
  how:'How to play',r1:'Build English words from the letters. Each tile counts once per word.',r2:'Easy: 6 letters, words of 3+, 3 hints. Medium: 7 letters, 3+, 1 hint. Hard: 7 letters, 4+, no hints.',
  r3:'Points: 3 letters = 1, 4 = 2, 5 = 4, 6 = 7, 7 = 10. A word using every letter earns +5.',r4:'Medals per puzzle: Bronze 20 %, Silver 40 %, Gold 65 %, Diamond 90 % of the points.',
  r5:'About 13,000 common words make up the puzzles; about 39,000 rarer words are accepted as bonus words.',
@@ -218,7 +218,7 @@ en:{loading:'Loading…',easy:'Easy',mid:'Medium',hard:'Hard',daily:'Daily puzzl
 de:{loading:'Lädt…',easy:'Leicht',mid:'Mittel',hard:'Schwer',daily:'Tagesrätsel',rand:'Zufall',newP:'Neues Rätsel',possible:n=>n+' Wörter möglich',pts:n=>'/ '+n+' Punkte',
  del:'Löschen',enter:'Eingabe',hint:n=>'Tipp · '+n,mix:'Mischen',level:'Schwierigkeit',found:'Gefundene Wörter',all:'Alle Wörter',none:'Noch nichts gefunden.',reveal:'Aufgeben und Lösung zeigen',sure:'Sicher? Nochmal tippen',
  nWords:(a,b)=>a+' / '+b+' Wörter',len:(k,a,b)=>k+' Buchst.: '+a+'/'+b,lenH:k=>k+' Buchstaben',bonusTitle:'Bonuswörter',bonusInfo:'Seltenere Wörter aus dem großen Wörterbuch. Sie bringen Punkte, zählen aber nicht zur Gesamtzahl des Rätsels.',
- trophies:'Trophäen',settings:'Einstellungen',design:'Design',auto:'Auto',light:'Hell',dark:'Dunkel',lang:'Sprache',player:'Spielername',remind:'Tägliche Erinnerung',remTime:'Uhrzeit',remTest:'Testen',remSent:'Test verschickt. Er kommt gleich an.',remInstall:'Auf dem iPhone zuerst Letterpot zum Home-Bildschirm hinzufügen (Teilen → Zum Home-Bildschirm) und von dort öffnen.',remNo:'Dieses Gerät unterstützt keine Mitteilungen.',remDenied:'Mitteilungen sind blockiert. Erlaube sie in den iPhone-Einstellungen → Mitteilungen → Letterpot.',remOff:'Zum Einrichten der Erinnerung brauchst du Internet.',remOn:t=>'Erinnerung täglich um '+t+' Uhr.',
+ trophies:'Trophäen',settings:'Einstellungen',design:'Design',auto:'Auto',light:'Hell',dark:'Dunkel',lang:'Sprache',player:'Spielername',remind:'Tägliche Erinnerung',remTime:'Uhrzeit',remTest:'Testen',remSent:'Test verschickt. Er kommt gleich an.',remInstall:'Auf dem iPhone zuerst Letterpot zum Home-Bildschirm hinzufügen (Teilen → Zum Home-Bildschirm) und von dort öffnen.',remNo:'Dieses Gerät unterstützt keine Mitteilungen.',remDenied:'Mitteilungen sind blockiert. Erlaube sie in den iPhone-Einstellungen → Mitteilungen → Letterpot.',remOff:'Zum Einrichten der Erinnerung brauchst du Internet.',remErr:'Das hat nicht geklappt',remOn:t=>'Erinnerung täglich um '+t+' Uhr.',
  how:"So geht's",r1:'Bilde englische Wörter aus den Buchstaben. Jede Kachel zählt pro Wort einmal.',r2:'Leicht: 6 Buchstaben, ab 3 Zeichen, 3 Tipps. Mittel: 7 Buchstaben, ab 3 Zeichen, 1 Tipp. Schwer: 7 Buchstaben, ab 4 Zeichen, keine Tipps.',
  r3:'Punkte: 3 Buchstaben = 1, 4 = 2, 5 = 4, 6 = 7, 7 = 10. Ein Wort aus allen Buchstaben bringt +5.',r4:'Medaillen pro Rätsel: Bronze 20 %, Silber 40 %, Gold 65 %, Diamant 90 % der Punkte.',
  r5:'Rund 13.000 gängige Wörter bilden die Rätsel, rund 39.000 seltenere werden als Bonuswörter akzeptiert.',
@@ -370,7 +370,7 @@ let remMsg='';
 function remUI(){const r=R();$('rOn').checked=r.on;$('rTime').value=r.time;$('rTimeRow').hidden=!r.on;
  const n=remMsg||(r.on?T.remOn(r.time):'');$('rNote').hidden=!n;$('rNote').textContent=n}
 const b64=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
-async function api(path,data){const r=await fetch('/api/push/'+path,data?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)}:{});if(!r.ok)throw new Error(r.status);return r.json()}
+async function api(path,data){const r=await fetch('/api/push/'+path,data?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)}:{cache:'no-store'});let j={};try{j=await r.json()}catch(e){}if(!r.ok){const e=new Error(path+' '+r.status+(j.code?' / '+j.code:'')+(j.detail?' '+j.detail:j.error?' '+j.error:''));throw e}return j}
 async function getSub(create){const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
  if(!s&&create){const{key}=await api('key');s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)})}return s}
 async function remSync(){const r=R();if(!r.on||!canPush()||Notification.permission!=='granted')return;
@@ -382,13 +382,13 @@ async function remOn(){remMsg='';
  if(p!=='granted'){remMsg=T.remDenied;$('rOn').checked=false;return remUI()}
  try{const r=R();r.on=true;const s=await getSub(true);
   await api('subscribe',{sub:s.toJSON(),time:r.time,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,lang:LANG,name:store.get('name','')});
-  store.set('remind',r);buzz(15)}catch(e){remMsg=T.remOff;$('rOn').checked=false}
+  store.set('remind',r);buzz(15)}catch(e){remMsg=T.remErr+' ('+(e&&e.message||e)+')';$('rOn').checked=false}
  remUI()}
 async function remOff(){const r=R();r.on=false;store.set('remind',r);remMsg='';remUI();
  try{const s=await getSub(false);if(s){await api('unsubscribe',{endpoint:s.endpoint});await s.unsubscribe()}}catch(e){}}
 $('rOn').addEventListener('change',()=>$('rOn').checked?remOn():remOff());
 $('rTime').addEventListener('change',()=>{const v=$('rTime').value;if(!/^\d\d:\d\d$/.test(v))return;const r=R();r.time=v;store.set('remind',r);remMsg='';remUI();remSync()});
-$('rTest').onclick=async()=>{try{const s=await getSub(false);if(!s)throw 0;await remSync();await api('test',{endpoint:s.endpoint});remMsg=T.remSent}catch(e){remMsg=T.remOff}remUI();setTimeout(()=>{remMsg='';remUI()},5000)};
+$('rTest').onclick=async()=>{remMsg='…';remUI();try{if(Notification.permission!=='granted')throw new Error('permission '+Notification.permission);const s=await getSub(true);await api('subscribe',{sub:s.toJSON(),time:R().time,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,lang:LANG,name:store.get('name','')});await api('test',{endpoint:s.endpoint});remMsg=T.remSent}catch(e){remMsg=T.remErr+' ('+(e&&e.message||e)+')'}remUI();setTimeout(()=>{remMsg='';remUI()},12000)};
 
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)});
 $('ring').addEventListener('click',e=>{const b=e.target.closest('.t');if(b)add(+b.dataset.i)});

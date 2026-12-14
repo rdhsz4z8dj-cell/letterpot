@@ -1,6 +1,6 @@
 // Gemeinsame Helfer fuer die Push-Erinnerungen.
 import { getStore } from '@netlify/blobs';
-import * as webpush from 'web-push';
+import webpush from 'web-push';
 
 export const subs = () => getStore('letterpot-subscriptions');
 const config = () => getStore('letterpot-config');
@@ -17,9 +17,11 @@ export async function vapid() {
   return keys;
 }
 
-export async function setup() {
+export async function setup(siteUrl) {
   const keys = await vapid();
-  const subject = process.env.URL && process.env.URL.startsWith('https://') ? process.env.URL : 'mailto:letterpot@users.noreply.github.com';
+  const env = (globalThis.Netlify && Netlify.env && Netlify.env.get('URL')) || process.env.URL;
+  const url = [siteUrl, env].find(u => typeof u === 'string' && u.startsWith('https://') && !u.includes('localhost'));
+  const subject = url ? url.replace(/\/$/, '') : 'mailto:letterpot@users.noreply.github.com';
   webpush.setVapidDetails(subject, keys.publicKey, keys.privateKey);
   return keys;
 }
@@ -62,12 +64,12 @@ export function message(rec, seed = Date.now()) {
 
 export async function send(rec, payload) {
   try {
-    await webpush.sendNotification(rec.sub, payload, { TTL: 3600, urgency: 'normal' });
-    return 'ok';
+    const r = await webpush.sendNotification(rec.sub, payload, { TTL: 86400, urgency: 'high', contentEncoding: 'aes128gcm' });
+    return { status: 'ok', code: r && r.statusCode };
   } catch (e) {
-    if (e && (e.statusCode === 404 || e.statusCode === 410)) return 'gone';
-    console.error('push failed', e && e.statusCode, e && e.body);
-    return 'error';
+    const code = e && e.statusCode, detail = String((e && (e.body || e.message)) || e).slice(0, 300);
+    console.error('push failed', code, detail);
+    return { status: code === 404 || code === 410 ? 'gone' : 'error', code, detail };
   }
 }
 

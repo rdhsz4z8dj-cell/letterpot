@@ -4,7 +4,7 @@ import { subs, vapid, setup, idFor, message, send } from '../lib/push.mjs';
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const clean = (s, n) => String(s || '').slice(0, n);
 
-export default async (req) => {
+export default async (req, context) => {
   const action = new URL(req.url).pathname.split('/').pop();
   if (req.method === 'GET' && action === 'key') return json({ key: (await vapid()).publicKey });
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
@@ -33,10 +33,10 @@ export default async (req) => {
   if (action === 'test') {
     const rec = await store.get(id, { type: 'json' });
     if (!rec) return json({ error: 'unknown' }, 404);
-    await setup();
+    await setup(context && context.site && context.site.url);
     const r = await send(rec, message(rec, Date.now() + 86400000 * Math.floor(Math.random() * 8)));
-    if (r === 'gone') await store.delete(id);
-    return json({ result: r });
+    if (r.status === 'gone') await store.delete(id);
+    return json(r, r.status === 'ok' ? 200 : 502);
   }
   return json({ error: 'action' }, 404);
 };
