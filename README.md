@@ -32,6 +32,6 @@ Unter Trophäen → Einstellungen lässt sich beides manuell festlegen.
 ## Dateien
 - `public/index.html` – die App (alle Web-Dateien liegen in `public/`)
 - `words.json` – Rätselwörter (`words`), Bonuswörter (`extra`), Grundwörter mit 6 (`b6`) und 7 (`b7`) Buchstaben
-- `sw.js` – Service Worker für den Offline-Betrieb. Bei Änderungen `CACHE` hochzählen (aktuell `letterpot-v6`).
+- `sw.js` – Service Worker für den Offline-Betrieb. Bei Änderungen `CACHE` hochzählen (aktuell `letterpot-v7`).
 - `manifest.webmanifest`, `icons/` – App-Name und Icons
 - `netlify.toml` – Netlify-Einstellungen

@@ -2,8 +2,9 @@
 import { getStore } from '@netlify/blobs';
 import webpush from 'web-push';
 
-export const subs = () => getStore('letterpot-subscriptions');
-const config = () => getStore('letterpot-config');
+// 'strong': Lesen sieht sofort, was gerade geschrieben wurde (Standard waere 'eventual', bis zu 60 s Verzoegerung).
+export const subs = () => getStore({ name: 'letterpot-subscriptions', consistency: 'strong' });
+const config = () => getStore({ name: 'letterpot-config', consistency: 'strong' });
 
 // VAPID-Schluessel werden beim ersten Aufruf erzeugt und in Netlify Blobs abgelegt,
 // damit keine Umgebungsvariablen eingerichtet werden muessen.

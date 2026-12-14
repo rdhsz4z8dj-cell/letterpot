@@ -371,8 +371,13 @@ function remUI(){const r=R();$('rOn').checked=r.on;$('rTime').value=r.time;$('rT
  const n=remMsg||(r.on?T.remOn(r.time):'');$('rNote').hidden=!n;$('rNote').textContent=n}
 const b64=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 async function api(path,data){const r=await fetch('/api/push/'+path,data?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)}:{cache:'no-store'});let j={};try{j=await r.json()}catch(e){}if(!r.ok){const e=new Error(path+' '+r.status+(j.code?' / '+j.code:'')+(j.detail?' '+j.detail:j.error?' '+j.error:''));throw e}return j}
+const same=(a,b)=>{if(!a||a.byteLength!==b.byteLength)return false;const x=new Uint8Array(a);return x.every((v,i)=>v===b[i])};
 async function getSub(create){const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
- if(!s&&create){const{key}=await api('key');s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)})}return s}
+ if(create){const{key}=await api('key'),k=b64(key);
+  // Passt die Anmeldung nicht mehr zum Schlüssel des Servers, neu anmelden.
+  if(s&&!same(s.options&&s.options.applicationServerKey,k)){try{await s.unsubscribe()}catch(e){}s=null}
+  if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k})}
+ return s}
 async function remSync(){const r=R();if(!r.on||!canPush()||Notification.permission!=='granted')return;
  try{const s=await getSub(true);await api('subscribe',{sub:s.toJSON(),time:r.time,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,lang:LANG,name:store.get('name','')})}catch(e){}}
 async function remOn(){remMsg='';
