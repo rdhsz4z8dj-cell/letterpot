@@ -1,5 +1,5 @@
 // Letterpot Service Worker: legt App und Wortliste fuer den Offline-Betrieb ab.
-const CACHE = 'letterpot-v11';
+const CACHE = 'letterpot-v12';
 const FILES = ['./', 'index.html', 'words.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 

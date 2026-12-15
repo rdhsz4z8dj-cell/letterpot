@@ -13,7 +13,7 @@
 
 ## Offline
 Nach dem Hinzufügen zum Home-Bildschirm die App **einmal mit Internet** vom Home-Bildschirm aus starten.
-Dabei werden App und Wortliste (rund 95.000 englische Wörter: 19.200 gängige Rätselwörter und 76.200 Bonuswörter,
+Dabei werden App und Wortliste (rund 46.000 englische Wörter: 19.200 gängige Rätselwörter und 27.000 Bonuswörter (jedes Wort steht sowohl in SCOWL als auch in ENABLE),
 dazu rund 4.800 Buchstabensätze für Rätsel) auf dem iPhone gespeichert. Danach laufen Tagesrätsel, Zufallsrätsel,
 Trophäen und Einstellungen komplett ohne Internet. Spielstand, Name und Einstellungen liegen lokal auf dem Gerät.
 
@@ -32,6 +32,6 @@ Unter Trophäen → Einstellungen lässt sich beides manuell festlegen.
 ## Dateien
 - `public/index.html` – die App (alle Web-Dateien liegen in `public/`)
 - `words.json` – Rätselwörter (`words`), Bonuswörter (`extra`), Grundwörter mit 6 (`b6`) und 7 (`b7`) Buchstaben
-- `sw.js` – Service Worker für den Offline-Betrieb. Bei Änderungen `CACHE` hochzählen (aktuell `letterpot-v11`).
+- `sw.js` – Service Worker für den Offline-Betrieb. Bei Änderungen `CACHE` hochzählen (aktuell `letterpot-v12`).
 - `manifest.webmanifest`, `icons/` – App-Name und Icons
 - `netlify.toml` – Netlify-Einstellungen
